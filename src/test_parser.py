@@ -60,8 +60,8 @@ class TestTextNode(unittest.TestCase):
         c_node = TextNode("`code`", TextType.PLAIN)
         new_nodes = split_nodes_delimiter([b_node, i_node, c_node])
         self.assertEqual(new_nodes, [
-            TextNode("**bold**", TextType.BOLD),
-            TextNode("_italic_", TextType.ITALIC),
+            TextNode("bold", TextType.BOLD),
+            TextNode("italic", TextType.ITALIC),
             TextNode("code", TextType.CODE)
         ])
 
@@ -78,6 +78,17 @@ class TestTextNode(unittest.TestCase):
         except Exception as e:
             exp = e
         self.assertEqual(type(exp), Exception)
+
+    def test_nested_inline(self):
+        node = TextNode("This is an _italic and **bold** word_.", TextType.PLAIN)
+        new_nodes = split_nodes_delimiter([node])
+        self.assertEqual(new_nodes, [
+            TextNode("This is an ", TextType.PLAIN),
+            TextNode("italic and ", TextType.ITALIC),
+            TextNode("bold", TextType.BOLD),
+            TextNode(" word", TextType.ITALIC),
+            TextNode(".", TextType.PLAIN)
+        ])
 
 
 

@@ -1,12 +1,16 @@
 import os
 import shutil
+import sys
 from markdown_to_html_node import markdown_to_blocks, block_to_block_type, BlockType, markdown_to_html_node
 
 origin_path = "static"
-destination_path = "public"
+destination_path = "doc"
 cont = "content"
 template = "template.html"
-
+if sys.argv[1]:
+    basepath = sys.argv[1]
+else:
+    basepath = "/"
 
 def main() -> None:
     copy_files(origin_path, destination_path)
@@ -54,7 +58,9 @@ def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
     title = extract_title(source_doc)
 
     interm = template_doc.replace("{{ Title }}", title)
-    final = interm.replace("{{ Content }}", html)
+    path1 = interm.replace("{{ Content }}", html)
+    path2 = path1.replace(f'href="/', f'href="{basepath}')
+    final = path2.replace(f'src="/', f'src="{basepath}')
 
     with open(dest_path, "w", encoding="utf-8") as f:
         f.write(final)

@@ -4,7 +4,7 @@ import sys
 from markdown_to_html_node import markdown_to_blocks, block_to_block_type, BlockType, markdown_to_html_node
 
 origin_path = "static"
-destination_path = "doc"
+destination_path = "docs"
 cont = "content"
 template = "template.html"
 if sys.argv[1]:

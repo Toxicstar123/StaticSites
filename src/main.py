@@ -7,7 +7,7 @@ origin_path = "static"
 destination_path = "docs"
 cont = "content"
 template = "template.html"
-if sys.argv[1]:
+if len(sys.argv) > 1:
     basepath = sys.argv[1]
 else:
     basepath = "/"
